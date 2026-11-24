@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.9 - Unreleased
+
+- Insert blank lines or new information blocks between adjacent memo blocks and preserve the blank lines when reopening a memo. Match the main site’s rounded-square insert button.
+- Drop information blocks at the pointer release position and undo each move independently.
+
 ## 1.1.8 - Unreleased
 
 - Show memo activity dots beside the selected date and in the calendar, and replace the date drawer with a Twill-style calendar popover.

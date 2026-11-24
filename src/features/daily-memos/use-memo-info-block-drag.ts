@@ -1,5 +1,6 @@
 
 import { Extension } from "@tiptap/react";
+import { closeHistory } from "@tiptap/pm/history";
 import { NodeSelection, Plugin, PluginKey } from "@tiptap/pm/state";
 import { Decoration, DecorationSet, type EditorView } from "@tiptap/pm/view";
 import {
@@ -198,7 +199,7 @@ export function moveMemoInfoBlock(
     targetPosition > sourcePosition
       ? targetPosition - sourceNode.nodeSize
       : targetPosition;
-  const transaction = view.state.tr
+  const transaction = closeHistory(view.state.tr)
     .delete(sourcePosition, sourcePosition + sourceNode.nodeSize)
     .insert(adjustedTarget, sourceNode);
   transaction.setSelection(
@@ -423,7 +424,7 @@ export function useMemoInfoBlockDrag({
   const onPointerDown = (
     event: ReactPointerEvent<HTMLElement>,
   ) => {
-    if (!editor.isEditable) return;
+    if (!editor.isEditable || event.button !== 0 || !event.isPrimary) return;
     event.preventDefault();
     event.stopPropagation();
 
@@ -505,13 +506,14 @@ export function useMemoInfoBlockDrag({
       return;
     }
 
-    const target = targetRef.current;
-    const active = session.active;
     const focusEditor = session.pointerType === "mouse";
-    const sourcePosition = session.sourcePosition;
+    const sourcePosition = getPos();
+    const target = session.active && typeof sourcePosition === "number"
+      ? getMemoInfoBlockDropTarget(editor.view, sourcePosition, event.clientY)
+      : null;
     clearSession();
 
-    if (active && target) {
+    if (typeof sourcePosition === "number" && target) {
       moveMemoInfoBlock(
         editor.view,
         sourcePosition,

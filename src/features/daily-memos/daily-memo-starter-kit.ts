@@ -25,6 +25,10 @@ export const DailyMemoStarterKit = StarterKit.extend({
           // Empty paragraphs depend on the previous sibling. Non-empty paragraphs
           // render only their own inline content, so immutable JSON can be reused.
           if (!node.content?.length) {
+            // Markdown treats bare newlines after a block directive as separators.
+            if (context?.parentType === "doc" && context.previousNode?.type === "memoInfoBlock") {
+              return "&nbsp;";
+            }
             return renderMarkdown(node, helpers, context);
           }
           const cached = renderedParagraphs.get(node);

@@ -2,7 +2,6 @@
 import Placeholder from "@tiptap/extension-placeholder";
 import { DailyMemoMarkdown } from "@/features/daily-memos/daily-memo-markdown";
 import { EditorContent, useEditor, type JSONContent } from "@tiptap/react";
-import { GapCursor } from "@tiptap/pm/gapcursor";
 import type { EditorView } from "@tiptap/pm/view";
 import { redoDepth, undoDepth } from "@tiptap/pm/history";
 import { Plus } from "lucide-react";
@@ -27,7 +26,7 @@ import {
   DailyMemoTaskItem,
   DailyMemoTaskList,
 } from "@/features/daily-memos/daily-memo-task-extensions";
-import { MemoEmptyLineAction } from "@/features/daily-memos/memo-empty-line-action";
+import { MemoEmptyLineAction, memoInsertionRange } from "@/features/daily-memos/memo-empty-line-action";
 import { MemoCaretPlacement } from "@/features/daily-memos/memo-caret-placement";
 import { MemoInfoBlock } from "@/features/daily-memos/memo-info-block";
 import { MemoSourceNoteReference } from "@/features/daily-memos/memo-source-note-reference";
@@ -340,44 +339,16 @@ export const DailyMemoRichTextEditor = forwardRef<
       Number.isFinite(controlsTop) && cursorCoordinates.bottom >= controlsTop - 8,
     );
 
-    let anchorDom: HTMLElement | null = null;
-    let from = 0;
-    let to = 0;
-
-    if (
-      editor.state.selection instanceof GapCursor &&
-      $from.depth === 0
-    ) {
-      anchorDom = root.querySelector<HTMLElement>(
-        ".daily-memo-empty-line--gap",
-      );
-      from = $from.pos;
-      to = $from.pos;
-    } else {
-      if (
-        $from.depth !== 1 ||
-        !$from.parent.isTextblock ||
-        $from.parent.type.name !== "paragraph" ||
-        $from.parent.content.size !== 0
-      ) {
-        setEmptyLineAction(null);
-        return;
-      }
-
-      for (let depth = 1; depth < $from.depth; depth += 1) {
-        if ($from.node(depth).type.name === "memoInfoBlock") {
-          setEmptyLineAction(null);
-          return;
-        }
-      }
-
-      from = $from.before($from.depth);
-      to = from + $from.parent.nodeSize;
-      const paragraphDom = editor.view.nodeDOM(from);
-      anchorDom = paragraphDom instanceof HTMLElement ? paragraphDom : null;
+    const range = memoInsertionRange(editor.state.selection);
+    if (!range) {
+      setEmptyLineAction(null);
+      return;
     }
-
-    if (!anchorDom) {
+    const { from, to } = range;
+    const anchorDom = from === to
+      ? root.querySelector(".daily-memo-empty-line--gap")
+      : editor.view.nodeDOM(from);
+    if (!(anchorDom instanceof HTMLElement)) {
       setEmptyLineAction(null);
       return;
     }
