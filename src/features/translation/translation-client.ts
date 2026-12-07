@@ -29,6 +29,7 @@ async function requestResponse(path: string, body?: unknown, signal?: AbortSigna
     headers: body === undefined ? {} : { "Content-Type": "application/json", ...(stream ? { Accept: "text/event-stream" } : {}) },
     body: body === undefined ? undefined : JSON.stringify(body), signal: requestSignal,
   }), signal);
+  if (response.status === 403 && ["/generate", "/stream", "/analysis"].includes(path)) throw new Error("deviceAiDenied");
   if (!response.ok) throw new Error(response.status === 401 || response.status === 403 ? "signedOut" : response.status === 429 ? "rateLimited" : "failed");
   return response;
 }

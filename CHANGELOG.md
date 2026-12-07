@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.0 - Unreleased
+
+- Sign translation and learning requests with the paired device key and require AI access to be enabled for that device in Twist Balance.
+
 ## 1.1.9 - Unreleased
 
 - Insert blank lines or new information blocks between adjacent memo blocks and preserve the blank lines when reopening a memo. Match the main site’s rounded-square insert button.

@@ -14,7 +14,8 @@ export async function compareTranslation(input: ComparisonInput, options: Transl
       headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream' }, body: JSON.stringify(parsed),
       signal: requestSignal,
     }), signal);
-    if (!response.ok) throw new Error(response.status === 401 || response.status === 403 ? 'signedOut' : response.status === 429 ? 'rateLimited' : 'failed');
+    if (response.status === 403) throw new Error('deviceAiDenied');
+    if (!response.ok) throw new Error(response.status === 401 ? 'signedOut' : response.status === 429 ? 'rateLimited' : 'failed');
     for await (const data of readSse(response)) {
       signal.throwIfAborted();
       const event = JSON.parse(data);

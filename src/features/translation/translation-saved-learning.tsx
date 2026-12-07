@@ -51,7 +51,7 @@ export function TranslationSavedLearning({ record, accountId, active, onStart, o
     } catch (failure) {
       if (!abort.signal.aborted) {
         const code = failure instanceof Error ? failure.message : "";
-        setError(getText(code === "signedOut" ? "translation.signedOut" : code === "rateLimited" ? "translation.rateLimited" : saving ? "translation.analysisSaveFailed" : "translation.analysisUnavailable"));
+        setError(getText(code === "deviceAiDenied" ? "translation.deviceAiDenied" : code === "signedOut" ? "translation.signedOut" : code === "rateLimited" ? "translation.rateLimited" : saving ? "translation.analysisSaveFailed" : "translation.analysisUnavailable"));
       }
     } finally {
       if (!abort.signal.aborted) setWorking(false);

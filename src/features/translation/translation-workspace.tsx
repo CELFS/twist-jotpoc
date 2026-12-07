@@ -223,7 +223,7 @@ export function TranslationWorkspace({ client, initial, initialRecord, autoTrans
         analysisAttempts.current.delete(`${record.id}:${analysisModel}`);
       }
     } catch (failure) {
-      if (!abort.signal.aborted && mounted.current && request.current === revision) setAnalysisError(failure instanceof Error && ["signedOut", "rateLimited"].includes(failure.message) ? errorText(failure, "failed") : getText("translation.analysisUnavailable"));
+      if (!abort.signal.aborted && mounted.current && request.current === revision) setAnalysisError(errorText(failure, "analysisUnavailable"));
     } finally { if (mounted.current && request.current === revision && analysisController.current === abort) { analysisController.current = null; setAnalysisWorking(false); } }
   }
   useEffect(() => {

@@ -287,7 +287,8 @@
     "vocabularyAbbreviation": "Abbreviation",
     "library": "Translation history",
     "libraryHint": "Local history and your account’s cloud collections",
-    "cloudUnavailable": "Cloud collections are unavailable. Only local records are shown"
+    "cloudUnavailable": "Cloud collections are unavailable. Only local records are shown",
+    "deviceAiDenied": "Enable AI access for this device in TwistBalance account settings."
   },
   "sourceNotes": {
     "title": "Web notes",

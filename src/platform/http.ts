@@ -1,6 +1,7 @@
 import { invoke } from "@tauri-apps/api/core";
 import { fetch as nativeFetch } from "@tauri-apps/plugin-http";
 import { getActiveCredential, getCredentialSignal } from "./credential";
+import { deviceAiHeaders } from "./device-ai-proof";
 
 export const TWIST_BALANCE_ORIGIN = "https://twist-balance.pages.dev";
 
@@ -59,7 +60,15 @@ export async function authenticatedFetch(path: string, init: RequestInit = {}): 
     throw new ApiError("authorization_required", 401);
   }
   const headers = new Headers(init.headers);
-  headers.set("Authorization", `Bearer ${credential.accessToken}`);
+  const url = apiUrl(path);
+  const aiRequest = init.method === "POST" && /^\/api\/extension\/translations\/(generate|stream|comparison|analysis)$/.test(new URL(url).pathname);
+  if (aiRequest) {
+    const proof = await deviceAiHeaders(url, credential.accessToken);
+    headers.set("Authorization", proof.Authorization);
+    headers.set("DPoP", proof.DPoP);
+  } else {
+    headers.set("Authorization", `Bearer ${credential.accessToken}`);
+  }
   const accountSignal = getCredentialSignal();
   const controller = new AbortController();
   const abortAccount = () => controller.abort(accountSignal.reason);

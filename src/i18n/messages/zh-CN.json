@@ -287,7 +287,8 @@
     "vocabularyAbbreviation": "缩写",
     "library": "翻译记录",
     "libraryHint": "本地历史与当前账号的云端收藏",
-    "cloudUnavailable": "云端收藏暂时无法加载，当前仅显示本地记录"
+    "cloudUnavailable": "云端收藏暂时无法加载，当前仅显示本地记录",
+    "deviceAiDenied": "请在 TwistBalance 主站的设备授权中开启 AI。"
   },
   "sourceNotes": {
     "title": "网页笔记",

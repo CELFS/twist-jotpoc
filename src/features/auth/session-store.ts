@@ -7,6 +7,7 @@ import packageInfo from "../../../package.json";
 import { getActiveCredential, setActiveCredential, type Credential } from "@/platform/credential";
 import { readStoredCredential, removeStoredCredential, removeMatchingCredential, storeCredential } from "@/platform/secure-storage";
 import { ApiError, publicFetch, readJson, jsonRequest, TWIST_BALANCE_ORIGIN } from "@/platform/http";
+import { devicePublicKey } from "@/platform/device-ai-proof";
 
 const sessionSchema = z.object({
   authorizationNumber: z.string().optional(),
@@ -182,6 +183,7 @@ export async function connectAccount() {
     pending = pendingSchema.parse(await post("device/start", {
       ...await currentClientDetails(),
       installationId: installationId(), clientName: "JotPoc",
+      aiPublicKey: await devicePublicKey(),
     }, controller.signal));
     if (current !== revision) return;
     stage = "validate-authorization-url";
