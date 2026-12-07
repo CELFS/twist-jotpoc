@@ -1,4 +1,5 @@
 import { Cable, Copy, Unplug } from "lucide-react";
+import { QRCodeSVG } from "qrcode.react";
 import { TWIST_BALANCE_ORIGIN } from "@/platform/http";
 import { useState } from "react";
 import { openUrl } from "@tauri-apps/plugin-opener";
@@ -71,12 +72,14 @@ export function AccountPanel({ platform = "other" }: { platform?: "macos" | "win
           {unreadable && <p>{getText(platform === "macos" ? "client.keychainHint" : platform === "windows" ? "client.credentialManagerHint" : "client.credentialStoreHint")}</p>}
           {pending && <>
             <p>{getText("client.authorizationPending")}</p>
+            {state.pending && <QRCodeSVG className="authorization-qr" value={state.pending.verificationUriComplete}
+              size={176} marginSize={4} aria-hidden="true" />}
             <div className="authorization-code"><span>{getText("client.authorizationCode")}</span><strong>{state.pending?.userCode}</strong></div>
           </>}
         </div>
       </div>
       {pending ? <>
-        <Button onClick={() => void reopenAuthorization().catch(() => setOpenError("unavailable"))}>{getText("client.openAuthorization")}</Button>
+        <Button variant="secondary" onClick={() => void reopenAuthorization().catch(() => setOpenError("unavailable"))}>{getText("client.openAuthorization")}</Button>
         <Button variant="secondary" onClick={() => void cancelAuthorization()}>{getText("client.cancelAuthorization")}</Button>
       </> : unreadable ? <Button onClick={() => void restoreSession()}>{getText("client.retryRead")}</Button> : state.phase !== "restoring" && <>
         <Button disabled={state.busy} onClick={() => void connectAccount()}><Cable size={16} aria-hidden="true" />

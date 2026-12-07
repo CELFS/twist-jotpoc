@@ -214,6 +214,7 @@
 }
 .app-content[data-connection] .client-actions { justify-content: center; flex-wrap: wrap; }
 .authorization-code { display: grid; gap: 8px; }
+.authorization-qr { display: block; max-width: 100%; height: auto; margin-block: 8px; }
 .authorization-code strong { font-size: var(--font-size-xl); letter-spacing: 0.1em; }
 .shell-body, .shell-page { display: flex; flex: 1; min-height: 0; min-width: 0; }
 .shell-body { position: relative; overflow: clip; }

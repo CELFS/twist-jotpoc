@@ -1,6 +1,6 @@
 {
   "name": "twist-jotpoc",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@10.5.2",
@@ -25,6 +25,7 @@
     "@tiptap/markdown": "3.29.2",
     "marked": "17.0.6",
     "nanoid": "^3.3.18",
+    "qrcode.react": "^4.2.0",
     "zod": "4.4.3",
     "date-fns": "4.4.0",
     "dexie": "^4.4.4"

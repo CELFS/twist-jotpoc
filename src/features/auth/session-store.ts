@@ -27,7 +27,7 @@ const credentialSchema = z.object({
 });
 const pendingSchema = z.object({
   deviceCode: z.string().regex(/^[A-Za-z0-9_-]{48}$/),
-  userCode: z.string(),
+  userCode: z.string().regex(/^[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$/),
   expiresAt: z.number().int().positive(),
   interval: z.number().positive(),
   verificationUriComplete: z.string().url(),
@@ -187,13 +187,10 @@ export async function connectAccount() {
     }, controller.signal));
     if (current !== revision) return;
     stage = "validate-authorization-url";
-    const verification = new URL(pending.verificationUriComplete);
-    if (verification.origin !== TWIST_BALANCE_ORIGIN || verification.pathname !== "/extension/authorize/") {
+    if (pending.verificationUriComplete !== `${TWIST_BALANCE_ORIGIN}/extension/authorize/?code=${pending.userCode}`) {
       throw new ApiError("invalid_request");
     }
     publish({ phase: "authorizing", pending, busy: false });
-    stage = "open-browser";
-    await openUrl(verification.href);
     while (!controller.signal.aborted && current === revision) {
       if (Date.now() >= pending.expiresAt) throw new ApiError("authorization_expired");
       await wait(pending.interval * 1000, controller.signal);
